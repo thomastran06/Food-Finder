@@ -6,7 +6,28 @@
         <title>What should we eat?</title>
     </head>
     <body>
-        <h1>What should we eat?</h1>
-        <p>Coming soon...</p>
+        <section id = "start-screen">
+            <h1>What should we eat?</h1>
+            <p>Answer a few questions and we'll finally decide!</p>
+            <button id = "start-btn">Let's decide!</button>
+        </section>
+
+        <section id = "question-screen" class="hidden">
+            <p id="progress">Question 1 of 5</p>
+            <h2 id="question-text">What's the mood?</h2>
+            <div id="answers">
+                <button>Cozy</button>
+                <button>Fancy</button>
+                <button>Quick</button>
+            </div>
+        </section>
+
+        <section id="result-screen" class="hidden">
+            <p>Tonight we're eating...</p>
+            <h2 id="result-name">Restaurant name</h2>
+            <p id="result-message">The council has decided. No appeals.</p>
+            <button id="veto-btn">Veto</button>
+            <button id="restart-btn">Start over</button>
+        </section>
     </body>
 </html>
