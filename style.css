@@ -1,0 +1,133 @@
+/* ===== Colors: change these to restyle the whole app ===== */
+:root {
+  --red: #e63946;
+  --red-dark: #b5172b;
+  --cream: #fff6ec;
+  --yellow: #ffc93c;
+  --ink: #1d1d1f;
+}
+
+/* ===== Page basics ===== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--red);
+  font-family: "Poppins", sans-serif;
+  color: var(--ink);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* ===== The card each screen sits in ===== */
+section {
+  background: var(--cream);
+  width: 100%;
+  max-width: 420px;
+  padding: 32px 24px;
+  border-radius: 28px;
+  text-align: center;
+  box-shadow: 0 10px 0 var(--red-dark);
+}
+
+/* Hides the screens that aren't active */
+.hidden {
+  display: none;
+}
+
+/* ===== Text ===== */
+h1 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--red);
+  margin: 0 0 8px;
+  line-height: 1.1;
+}
+
+h2 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin: 8px 0 24px;
+}
+
+#progress {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--red);
+}
+
+/* ===== Buttons ===== */
+button {
+  font-family: inherit;
+  font-size: 1.1rem;
+  font-weight: 600;
+  width: 100%;
+  padding: 16px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 16px;
+  background: var(--red);
+  color: white;
+  cursor: pointer;
+  transition: transform 0.1s, background 0.2s;
+}
+
+button:hover {
+  background: var(--red-dark);
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+/* Answer choices: white with a red outline */
+#answers button {
+  background: white;
+  color: var(--ink);
+  border: 3px solid var(--red);
+}
+
+#answers button:hover {
+  background: var(--red);
+  color: white;
+}
+
+/* ===== Result screen ===== */
+#result-name {
+  font-size: 2.4rem;
+  background: var(--yellow);
+  display: inline-block;
+  padding: 4px 16px;
+  border-radius: 12px;
+  transform: rotate(-2deg);
+}
+
+#veto-btn {
+  background: var(--ink);
+}
+
+/* ===== Tanka Jahari (shows up when someone hits Veto) ===== */
+#tanka {
+  width: 100%;
+  max-width: 260px;
+  border-radius: 20px;
+  border: 4px solid var(--yellow);
+  margin-top: 16px;
+  transform: rotate(3deg);
+}
+
+#tanka-text {
+  font-weight: 800;
+  color: var(--red);
+}
+
+/* .hidden has to win over the #tanka rules above */
+#tanka.hidden,
+#tanka-text.hidden {
+  display: none;
+}
