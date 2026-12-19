@@ -64,13 +64,11 @@ const questions = [
 
 // Fun lines for the result screen (one is picked at random)
 const messages = [
-  "The council of loafs have decided. No appeals.",
+  "The council has decided. No appeals.",
   "This is the one. Trust the process.",
   "Don't overthink it. Just go.",
-  "Your Chunk has spoken.",
+  "Your stomach has spoken.",
   "Tanka Jahari approves this message.",
-  "Mochi would want you to go.",
-  "Don't get Hangry now."
 ];
 
 // ----- 2. Grab the elements from index.html -----
@@ -334,7 +332,8 @@ vetoBtn.addEventListener("click", () => {
   vetoed.push(currentPick.name);
   removeRecent(currentPick.name); // vetoed means we didn't go, so don't count it as recent
 
-  // Tanka Jahari shows up...
+  // Tanka Jahari takes over the screen...
+  resultScreen.classList.add("vetoing");
   tanka.classList.remove("hidden");
   tankaText.classList.remove("hidden");
   vetoBtn.classList.add("hidden");
@@ -343,6 +342,7 @@ vetoBtn.addEventListener("click", () => {
 
   // ...then leaves after 5 seconds and a new place is picked
   setTimeout(() => {
+    resultScreen.classList.remove("vetoing");
     tanka.classList.add("hidden");
     tankaText.classList.add("hidden");
     restartBtn.classList.remove("hidden");

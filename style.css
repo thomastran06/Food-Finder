@@ -19,9 +19,31 @@ body {
   font-family: "Poppins", sans-serif;
   color: var(--ink);
   display: flex;
+  flex-direction: column;   /* stack the header on top of the card */
   justify-content: center;
   align-items: center;
   padding: 20px;
+}
+
+/* ===== App name and tagline ===== */
+#brand {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.logo {
+  font-size: clamp(2.6rem, 10vw, 3.5rem);
+  font-weight: 800;
+  color: white;
+  margin: 0;
+  letter-spacing: -1px;
+  text-shadow: 0 4px 0 var(--red-dark);
+}
+
+.tagline {
+  margin: 4px 0 0;
+  font-weight: 600;
+  color: var(--cream);
 }
 
 /* ===== The card each screen sits in ===== */
@@ -33,6 +55,30 @@ section {
   border-radius: 28px;
   text-align: center;
   box-shadow: 0 10px 0 var(--red-dark);
+}
+
+/* ===== Start screen ===== */
+#start-screen {
+  margin-top: 90px;           /* room for the cover photo that sticks out the top */
+}
+
+#start-screen h2 {
+  color: var(--red);
+  font-size: 2rem;
+  margin: 0 0 8px;
+}
+
+/* Cover photo: a tilted circle poking out above the card */
+#cover-photo {
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 6px solid var(--yellow);
+  box-shadow: 0 6px 0 var(--red-dark);
+  margin: -100px auto 12px;
+  display: block;
+  transform: rotate(-4deg);
 }
 
 /* Hides the screens that aren't active */
@@ -176,8 +222,24 @@ button:active {
   color: var(--red);
 }
 
+/* During a veto, hide everything on the result card except Tanka and his line */
+#result-screen.vetoing > *:not(#tanka):not(#tanka-text) {
+  display: none;
+}
+
 /* .hidden has to win over the #tanka rules above */
 #tanka.hidden,
 #tanka-text.hidden {
   display: none;
+}
+
+/* ===== Faded background photo ===== */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url("gf-eating.jpg") center / cover no-repeat;
+  opacity: 0.2;
+  filter: grayscale(100%);
+  z-index: -1;
 }
