@@ -353,3 +353,13 @@ vetoBtn.addEventListener("click", () => {
 restartBtn.addEventListener("click", () => {
   showScreen(startScreen);
 });
+
+// ----- 9. Install as an app (service worker) -----
+// Only runs in browsers that support it. Older ones just skip this.
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {
+      // If it fails, the app still works normally online
+    });
+  });
+}
