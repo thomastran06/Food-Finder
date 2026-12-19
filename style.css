@@ -32,12 +32,16 @@ body {
 }
 
 .logo {
-  font-size: clamp(2.6rem, 10vw, 3.5rem);
-  font-weight: 800;
-  color: white;
   margin: 0;
-  letter-spacing: -1px;
-  text-shadow: 0 4px 0 var(--red-dark);
+}
+
+/* The logo image: big on phones, never wider than 300px */
+.logo img {
+  display: block;
+  width: min(300px, 80vw);
+  height: auto;
+  margin: 0 auto;
+  filter: drop-shadow(0 4px 0 var(--red-dark));
 }
 
 .tagline {
@@ -58,27 +62,10 @@ section {
 }
 
 /* ===== Start screen ===== */
-#start-screen {
-  margin-top: 90px;           /* room for the cover photo that sticks out the top */
-}
-
 #start-screen h2 {
   color: var(--red);
   font-size: 2rem;
   margin: 0 0 8px;
-}
-
-/* Cover photo: a tilted circle poking out above the card */
-#cover-photo {
-  width: 160px;
-  height: 160px;
-  object-fit: cover;
-  border-radius: 50%;
-  border: 6px solid var(--yellow);
-  box-shadow: 0 6px 0 var(--red-dark);
-  margin: -100px auto 12px;
-  display: block;
-  transform: rotate(-4deg);
 }
 
 /* Hides the screens that aren't active */

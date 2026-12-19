@@ -5,7 +5,7 @@
 //    and save a copy of each one.
 //  - Without internet: use the saved copy.
 
-const CACHE_NAME = "foodfinder-v1";
+const CACHE_NAME = "foodfinder-v2";
 
 // The files the app needs to run
 const APP_FILES = [
@@ -15,6 +15,7 @@ const APP_FILES = [
   "./script.js",
   "./restaurants.js",
   "./tanka.jpg",
+  "./logo.png",
   "./icon-192.png",
   "./icon-512.png",
 ];

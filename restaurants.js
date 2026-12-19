@@ -31,7 +31,7 @@ const restaurants = [
     type: ["meal", "snack", "sweet"], hunger: ["hungry"],             style: ["fast food"], times: ["afternoon", "evening"],
     where: "Tysons" },
   { name: "Bonchon",            food: "Korean fried chicken", price: ["$$"],       vibe: ["Relaxed", "Casual"],   location: ["Close"],
-    type: ["meal"],              hunger: ["hungry", "starving"], style: ["fast food", "sit-down"], times: ["afternoon", "evening", "late"],
+    type: ["meal"],              hunger: ["hungry", "starving"], style: ["sit-down"], times: ["afternoon", "evening", "late"],
     where: "Fairfax (Lee Hwy)" },
 
   // ---------- Drinks, coffee, snacks and sweets ----------
@@ -66,9 +66,6 @@ const restaurants = [
   { name: "Sweetwater Tavern",  food: "American",             price: ["$$"],       vibe: ["Casual"],              location: ["Short drive"],
     type: ["meal"],              hunger: ["hungry", "starving"], style: ["sit-down"], times: ["afternoon", "evening"],
     where: "Merrifield" },
-  { name: "Olive Garden", food: "Italian", price: ["$$", "$$$"], vibe: ["Casual"], location: ["Short drive"],
-    type: ["meal"], hunger: ["hungry", "starving"], style: ["sit-down"], times: ["afternoon", "evening"],
-    where: "Leesburg Pike, Tysons", note: "Unlimited breadsticks. You know what to do." },
 
   // ---------- Dress-Up: weekend dates and special events ----------
   { name: "Bartaco",            food: "Tacos",                price: ["$$"],       vibe: ["Casual", "Dress-Up"],  location: ["Short drive"],
@@ -97,6 +94,9 @@ const restaurants = [
   { name: "Patsy's American",   food: "American and raw bar", price: ["$$"],       vibe: ["Casual", "Dress-Up"],  location: ["Short drive"],
     type: ["meal"],              hunger: ["starving"],           style: ["sit-down"], times: ["afternoon", "evening", "late"],
     where: "Leesburg Pike, Tysons" },
+  { name: "Olive Garden",       food: "Italian",              price: ["$$"],       vibe: ["Casual"],              location: ["Short drive"],
+    type: ["meal"],              hunger: ["hungry", "starving"], style: ["sit-down"], times: ["afternoon", "evening"],
+    where: "Leesburg Pike, Tysons", note: "Unlimited breadsticks. You know what to do." },
 
   // ---------- $$$$: the big one ----------
   { name: "Gordon Ramsay Hell's Kitchen", food: "Fine dining",  price: ["$$$$"],     vibe: ["Dress-Up"],            location: ["Worth the trip"],
