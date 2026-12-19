@@ -64,11 +64,13 @@ const questions = [
 
 // Fun lines for the result screen (one is picked at random)
 const messages = [
-  "The council has decided. No appeals.",
+  "The council of loafs have decided. No appeals.",
   "This is the one. Trust the process.",
   "Don't overthink it. Just go.",
-  "Your stomach has spoken.",
+  "Your Chunk has spoken.",
   "Tanka Jahari approves this message.",
+  "Mochi would want you to go.",
+  "Don't get Hangry now."
 ];
 
 // ----- 2. Grab the elements from index.html -----
@@ -219,10 +221,12 @@ function pickAnswer(key, value) {
 // ----- 6. The scoring -----
 function pickRestaurant() {
   const time = getTimeOfDay();
+  const today = new Date().getDay(); // 0 = Sunday, 1 = Monday ... 6 = Saturday
 
-  // Must-haves: right time of day, right type, and not vetoed
+  // Must-haves: open today, right time of day, right type, and not vetoed
   let options = restaurants.filter(
     (r) =>
+      !(r.closedDays || []).includes(today) &&
       r.times.includes(time) &&
       r.type.includes(answers.type) &&
       !vetoed.includes(r.name)
