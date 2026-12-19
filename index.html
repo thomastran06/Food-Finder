@@ -1,33 +1,49 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content = "width=device-width, initial-scale=1.0">
-        <title>What should we eat?</title>
-    </head>
-    <body>
-        <section id = "start-screen">
-            <h1>What should we eat?</h1>
-            <p>Answer a few questions and we'll finally decide!</p>
-            <button id = "start-btn">Let's decide!</button>
-        </section>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What should we eat?</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-        <section id = "question-screen" class="hidden">
-            <p id="progress">Question 1 of 5</p>
-            <h2 id="question-text">What's the mood?</h2>
-            <div id="answers">
-                <button>Cozy</button>
-                <button>Fancy</button>
-                <button>Quick</button>
-            </div>
-        </section>
+  <!-- Screen 1: Start -->
+  <section id="start-screen">
+    <h1>What should we eat?</h1>
+    <p>Answer a few questions and we'll finally decide.</p>
+    <button id="start-btn">Let's decide</button>
+  </section>
 
-        <section id="result-screen" class="hidden">
-            <p>Tonight we're eating...</p>
-            <h2 id="result-name">Restaurant name</h2>
-            <p id="result-message">The council has decided. No appeals.</p>
-            <button id="veto-btn">Veto</button>
-            <button id="restart-btn">Start over</button>
-        </section>
-    </body>
+  <!-- Screen 2: Questions -->
+  <section id="question-screen" class="hidden">
+    <p id="progress">Question 1 of 6</p>
+    <h2 id="question-text">What's the mood?</h2>
+    <!-- JavaScript fills this with the answer buttons -->
+    <div id="answers"></div>
+  </section>
+
+  <!-- Screen 3: Result -->
+  <section id="result-screen" class="hidden">
+    <p>Tonight we're eating...</p>
+    <h2 id="result-name">Restaurant name</h2>
+    <p id="result-details"></p>
+    <p id="result-reasons"></p>
+    <p id="result-message">The council has decided. No appeals.</p>
+
+    <!-- Tanka Jahari: hidden until someone hits Veto -->
+    <img id="tanka" class="hidden" src="tanka.jpg" alt="Tanka Jahari">
+    <p id="tanka-text" class="hidden">Tanka Jahari does not accept your veto.</p>
+
+    <!-- Opens Google Maps for directions and hours -->
+    <a id="maps-btn" class="btn" href="#" target="_blank" rel="noopener">Directions &amp; hours</a>
+    <button id="veto-btn">Veto</button>
+    <button id="restart-btn">Start over</button>
+  </section>
+
+  <!-- Load the restaurant list first, then the app logic -->
+  <script src="restaurants.js"></script>
+  <script src="script.js"></script>
+</body>
 </html>

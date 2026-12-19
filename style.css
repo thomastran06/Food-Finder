@@ -107,6 +107,56 @@ button:active {
   transform: rotate(-2deg);
 }
 
+#result-details {
+  font-weight: 600;
+  color: #6b6b6b;
+  margin: 4px 0 0;
+}
+
+/* ===== Hunger slider ===== */
+#hunger-value {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: var(--red);
+  margin: 0;
+}
+
+#hunger-slider {
+  width: 100%;
+  accent-color: var(--red);
+  margin: 8px 0 4px;
+}
+
+/* "Matched: casual · $ · short drive" */
+#result-reasons {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--red-dark);
+  background: white;
+  border: 2px dashed var(--red);
+  border-radius: 99px;
+  padding: 4px 12px;
+  margin: 8px 0 0;
+}
+
+/* Directions & hours link, styled to look like a button */
+#maps-btn {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 600;
+  padding: 16px;
+  margin-top: 16px;
+  border-radius: 16px;
+  background: var(--yellow);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+#maps-btn.hidden {
+  display: none;
+}
+
 #veto-btn {
   background: var(--ink);
 }
